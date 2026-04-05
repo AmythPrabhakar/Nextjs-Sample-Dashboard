@@ -1,0 +1,38 @@
+This prompt condenses the technical complexity into an actionable developer brief while maintaining all high-performance requirements.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Prompt:
+Generate a complete, high-performance Next.js (App Router) SPA dashboard titled "IBM MQ Optimizer." The UI must be fluid, colorful, and professional, using Tailwind CSS and Framer Motion.
+## Core Architecture (Hard Requirement)
+
+* Browser-Only Compute: All heavy logic (parsing, inference, optimization) must run in Web Workers. Use IndexedDB for large dataset persistence. No server-side processing.
+* Streaming Large Data: Support 100MB+ CSVs. Use PapaParse (streaming mode) in a Worker to prevent UI blocking.
+* Memory Management: Use columnar storage or chunking. Never store the full dataset in React state.
+
+## Features & UI
+
+   1. Data Handling:
+   * Stream-parse tab/comma-delimited files, including duplicate headers (e.g., q_type), and preserve the original schema on export.
+      * UI: Paginated TanStack Tables with @tanstack/react-virtual for large datasets.
+   2. Logic Engine (Web Worker):
+   * Flow Inference: Determine QM-to-QM routing based on remote_q_mgr_name and xmit_q_name.
+      * Anomaly Detection: Identify orphans, missing XMITQs, cycles, and app-ownership inconsistencies.
+      * Target-State Optimizer: Consolidate apps to one QM per app_id to create optimized topologies.
+   3. Visualizations:
+   * Side-by-Side WebGL Graphs: Use Sigma.js or Cytoscape (Canvas/WebGL) for As-Is vs. Target state.
+      * Support Level-of-Detail (LOD) zooming and QM-level clustering.
+   4. AI Assistant:
+   * Integrate LangChain JS + Google Gemini.
+      * Include an API key configuration panel.
+      * Feed the AI only summarized metadata/artifacts for privacy.
+   5. Data Tools:
+   * Export optimized CSVs matching the input schema.
+      * Generate synthetic data for testing.
+   
+## Tech
+
+* Frontend: Next.js, TypeScript, Lucide React (icons), Shadcn UI.
+* Graphs: Sigma.js + Graphology.
+* State/Data: TanStack Query (for worker coordination), Dexie.js (IndexedDB).
+
+## Generate Steps to setup and run the application along with all dependencies.
